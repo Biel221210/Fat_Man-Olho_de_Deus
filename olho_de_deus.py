@@ -189,7 +189,7 @@ elif menu == "2":
 
     if tool == "1":
         subprocess.run(["git", "clone", "https://github.com/Tuhinshubhra/RED_HAWK"], cwd=BASE_DIR)
-        subprocess.run(["sudo apt install php -y"], shell=True)
+        instalar_pacote("php")
         subprocess.run(["php", "rhawk.php"], cwd=BASE_DIR / "RED_HAWK")
 
     elif tool == "2":
@@ -391,5 +391,6 @@ elif menu == "7":
 # SAIR
 # ==========================================
 elif menu == "8":
-
+    subprocess.run(['clear'])
+    subprocess.run(['cd', '~'])
     exit()
