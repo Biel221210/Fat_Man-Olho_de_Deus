@@ -3,6 +3,7 @@ import subprocess
 import os
 from pathlib import Path
 import shutil
+from unittest import result
 from InquirerPy import prompt
 
 # SETA AS CORES AQUI
@@ -25,8 +26,6 @@ subprocess.run(['cat', 'art_ascii'], stderr=subprocess.DEVNULL)
 # ==========================================
 BASE_DIR = Path.home() / "Fat_Man-Olho_de_Deus"
 BASE_DIR.mkdir(exist_ok=True)
-
-subprocess.run(["clear"])
 
 ascii_path = BASE_DIR / "art_ascii"
 if ascii_path.exists():
@@ -180,8 +179,10 @@ elif menu == "2":
                 {"name": "TrackIP", "value": "4"},
                 {"name": "Clownters.py", "value": "5"},
                 {"name": "Seeker", "value": "6"},
-                {"name": "Voltar", "value": "7"},
-                {"name": "Sair", "value": "8"},
+                {"name": "Mr. Holmes", "value": "7"},
+                {"name": "Sherlock", "value": "8"},
+                {"name": "Voltar", "value": "9"},
+                {"name": "Sair", "value": "10"},
             ],
             "name": "tool"
         }
@@ -198,9 +199,7 @@ elif menu == "2":
         subprocess.run(["python2", "GAMKERS-DDOS.py"], cwd=BASE_DIR / "GAMKERS-DDOS")
 
     elif tool == "3":
-        subprocess.run("pip install pipx", shell=True)
-        subprocess.run("pipx ensurepath", shell=True)
-        subprocess.run("pipx install maxphisher", shell=True)
+        subprocess.run("pip install maxphisher --break-system-packages", shell=True)
         subprocess.run("maxphisher", shell=True)
 
     elif tool == "4":
@@ -222,9 +221,19 @@ elif menu == "2":
         subprocess.run(['python3', 'seeker.py'], cwd=BASE_DIR / 'seeker')
 
     elif tool == "7":
-        reiniciar()
+        subprocess.run(['git', 'clone', 'https://github.com/Lucksi/Mr.Holmes.git'], cwd=BASE_DIR)
+        subprocess.run(['sudo', 'chmod', '+x', 'install.sh'], cwd=BASE_DIR / 'Mr.Holmes')
+        subprocess.run(['sudo', 'bash', 'install.sh'], cwd=BASE_DIR / 'Mr.Holmes')
+        subprocess.run(['python3', 'MrHolmes.py'], cwd=BASE_DIR / 'Mr.Holmes')
 
     elif tool == "8":
+        insert = input("Digite user name: ")
+        subprocess.run(['sherlock', insert], capture_output=True, text=True)
+
+    elif tool == "9":
+        reiniciar()
+
+    elif tool == "10":
         exit()
 
     saida = prompt([
