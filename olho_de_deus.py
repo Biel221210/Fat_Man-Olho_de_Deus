@@ -18,8 +18,7 @@ RESET = "\033[0m"
 
 print("\033[0;32m")
 
-subprocess.run(['clear'])
-subprocess.run(['cat', 'art_ascii'], stderr=subprocess.DEVNULL)
+
 
 # ==========================================
 # CONFIG UNIVERSAL
